@@ -1,5 +1,6 @@
 """TrustChain dashboard.  Run:  python -m streamlit run app.py"""
 import json
+import runpy
 
 import pandas as pd
 import streamlit as st
@@ -16,6 +17,9 @@ st.set_page_config(page_title="TrustChain AI", layout="wide")
 
 @st.cache_resource
 def load_engine():
+    # On a fresh copy (for example a hosted app) create the simulated data first
+    if not (settings.DATA_DIR / "truth.csv").exists():
+        runpy.run_path(str(settings.FOLDER / "data.py"))
     return Engine()
 
 
