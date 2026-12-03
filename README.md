@@ -67,6 +67,15 @@ model certainty x source trust x completeness x agreement. It is not a probabili
 
 "Correct" means an approved person repaid, or a rejected person would not have.
 
+## Evaluation
+
+Run `python analysis.py` or open tab 4 in the app. On simulated data:
+
+- Of 313 unseen applicants who overstated income, a form-only model approved 90.1%.
+  TrustChain approved 8.6% and sent 88.5% to a human. This relies on having a second source.
+- Approval rates by age group: 54% (18-30), 56% (31-45), 49% (46+). Actual default
+  rates also differ, so this is a first look and not a fairness test.
+
 ## Limits
 
 - The default data is invented, so these results say nothing about real borrowers.
@@ -74,6 +83,6 @@ model certainty x source trust x completeness x agreement. It is not a probabili
   A real lender never sees this.
 - Source checks assume a later verification reveals the true values.
 - About 4 in 10 applications go to a human. Change the limits in `settings.py`.
-- Fairness has not been tested. Age is used by the model, and real lending rules
+- Fairness has only had a basic age-group comparison. Age is used by the model, and real lending rules
   may restrict that.
 - This is a demonstration, not a system for real lending.

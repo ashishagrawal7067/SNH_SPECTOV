@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 import settings
+from analysis import audit_value, decide_all
 from decision import Engine
 from evidence import trust
 from explain import evidence_graph, to_dot
@@ -65,6 +66,12 @@ class TrustChainTests(unittest.TestCase):
                         trust(self.engine.db, "bank_statement", "income"))
         self.assertEqual(recalibrate(self.engine), 2)
         self.assertIsNone(recalibrate(self.engine))     # nothing new to learn
+
+    def test_auditing_approves_fewer_overstated_incomes(self):
+        table, count = audit_value(self.engine, decide_all(self.engine))
+        self.assertGreater(count, 0)
+        approved = table.reindex(["APPROVE"]).fillna(0).loc["APPROVE"]
+        self.assertLess(approved["TrustChain"], approved["form-only model"])
 
     def test_model_does_not_use_the_answer(self):
         self.assertNotIn("defaulted", settings.FEATURES)

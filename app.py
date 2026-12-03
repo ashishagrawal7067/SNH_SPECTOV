@@ -5,6 +5,7 @@ import runpy
 import pandas as pd
 import streamlit as st
 
+import analysis
 import model
 import settings
 from decision import Engine
@@ -41,8 +42,9 @@ source = ("Public Kaggle borrowers; loan details and source conflicts are simula
           if settings.IS_REAL else "All data on this screen is simulated.")
 st.caption(f"{source} Model version {engine.calibration()[0]}.")
 
-decide_tab, learn_tab, history_tab = st.tabs(
-    ["1. Decide and audit", "2. Outcomes and learning", "3. History and model"])
+decide_tab, learn_tab, history_tab, evaluation_tab = st.tabs(
+    ["1. Decide and audit", "2. Outcomes and learning", "3. History and model",
+     "4. Evaluation"])
 
 # ---------------------------------------------------------------- decide
 with decide_tab:
@@ -180,3 +182,20 @@ with history_tab:
                               columns=["measure", "value"]), hide_index=True)
     st.write("AUC runs from 0.5 (guessing) to 1 (perfect). "
              "A lower Brier score means better probabilities.")
+
+# ---------------------------------------------------------------- evaluation
+with evaluation_tab:
+    st.write("These checks take about half a minute and save nothing.")
+    if st.button("Run evaluation"):
+        with st.spinner("Evaluating..."):
+            decisions = analysis.decide_all(engine)
+            table, count = analysis.audit_value(engine, decisions)
+        st.subheader(f"Does auditing help? {count} applicants who overstated income")
+        st.dataframe(table.round(3))
+        st.subheader("Age groups")
+        st.dataframe(analysis.fairness_by_age(decisions).round(3), hide_index=True)
+        st.write("A difference between groups is a reason to investigate. "
+                 "Similar numbers would not prove the system is fair.")
+        st.subheader("Choosing the risk limits")
+        st.dataframe(analysis.limit_sweep(engine).round(3), hide_index=True)
+        st.write("Measured on calibration applications, using model risk only.")
