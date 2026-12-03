@@ -58,11 +58,11 @@ model certainty x source trust x completeness x agreement. It is not a probabili
 
 | Measure | Value |
 |---|---|
-| AUC, Logistic Regression | 0.783 |
+| AUC, Logistic Regression with repayment burden | 0.793 (0.783 without it) |
 | AUC, Random Forest (comparison) | 0.782 |
-| Brier score (always guessing the average: 0.157) | 0.129 |
-| Decisions on 1500 unseen applications | 766 approve, 625 human review, 109 reject |
-| Default rate: approved / review / rejected | 9.3% / 24.8% / 60.6% |
+| Brier score (always guessing the average: 0.157) | 0.126 |
+| Decisions on 1500 unseen applications | 795 approve, 595 human review, 110 reject |
+| Default rate: approved / review / rejected | 9.4% / 25.2% / 60.9% |
 | Automatic decisions that were correct | 87.0% |
 
 "Correct" means an approved person repaid, or a rejected person would not have.

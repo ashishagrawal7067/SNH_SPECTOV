@@ -3,7 +3,7 @@ import networkx as nx
 
 
 def label(field):
-    return field.replace("_", " ")
+    return "repayment burden" if field == "burden" else field.replace("_", " ")
 
 
 def sentences(contributions, top=3):
